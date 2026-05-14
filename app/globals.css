@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .cheque-preview {
+    width: 700px;
+    height: 318px;
+    background: #fefaf3;
+    border: 1px solid #c8b896;
+    position: relative;
+    font-family: 'Courier New', monospace;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .cheque-bg-pattern {
+    background-image:
+      linear-gradient(rgba(200, 180, 150, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200, 180, 150, 0.08) 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+
+  .micr-line {
+    position: absolute;
+    bottom: 12px;
+    left: 30px;
+    right: 30px;
+    height: 22px;
+    border-top: 1px dashed #aaa;
+    padding-top: 4px;
+    font-family: 'OCR-B', monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #333;
+  }
+
+  .status-draft     { @apply bg-amber-100   text-amber-800; }
+  .status-printed   { @apply bg-emerald-100 text-emerald-800; }
+  .status-cancelled { @apply bg-red-100     text-red-800; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+.toast {
+  animation: slideIn 0.3s ease-out;
+}

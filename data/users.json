@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Admin User",
+    "email": "admin@company.ae",
+    "password": "admin123",
+    "role": "admin",
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "name": "Ops User",
+    "email": "ops@company.ae",
+    "password": "ops123",
+    "role": "operator",
+    "status": "active"
+  },
+  {
+    "id": 3,
+    "name": "Audit Viewer",
+    "email": "viewer@company.ae",
+    "password": "view123",
+    "role": "viewer",
+    "status": "active"
+  }
+]

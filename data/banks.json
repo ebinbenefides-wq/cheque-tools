@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "bankName": "Emirates NBD",
+    "accountNo": "AE070260001011234567890",
+    "swift": "EBILAEAD",
+    "branch": "Sheikh Zayed Road, Dubai",
+    "currentChequeNo": 100052,
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "bankName": "First Abu Dhabi Bank",
+    "accountNo": "AE680351023456789012345",
+    "swift": "NBADAEAA",
+    "branch": "Khalifa Street, Abu Dhabi",
+    "currentChequeNo": 200018,
+    "status": "active"
+  },
+  {
+    "id": 3,
+    "bankName": "Abu Dhabi Commercial",
+    "accountNo": "AE220030009876543210123",
+    "swift": "ADCBAEAA",
+    "branch": "Al Wahda, Sharjah",
+    "currentChequeNo": 500201,
+    "status": "active"
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "id": 1,
+    "chequeNo": 100050,
+    "bankAccountId": 1,
+    "payee": "DEWA (Dubai Electricity & Water Authority)",
+    "amount": 4567.50,
+    "amountInWords": "UAE Dirhams Four Thousand Five Hundred Sixty Seven and Fifty Fils Only",
+    "chequeDate": "2026-05-08",
+    "narration": "Utility bill - April 2026",
+    "status": "printed",
+    "createdBy": 2,
+    "createdAt": "2026-05-08T10:14:22",
+    "printedBy": 2,
+    "printedAt": "2026-05-08T10:15:01"
+  },
+  {
+    "id": 2,
+    "chequeNo": 100051,
+    "bankAccountId": 1,
+    "payee": "Al Futtaim Trading LLC",
+    "amount": 235000,
+    "amountInWords": "UAE Dirhams Two Hundred Thirty Five Thousand Only",
+    "chequeDate": "2026-05-10",
+    "narration": "Vendor payment Q1 invoice",
+    "status": "printed",
+    "createdBy": 2,
+    "createdAt": "2026-05-10T11:32:00",
+    "printedBy": 2,
+    "printedAt": "2026-05-10T11:34:12"
+  },
+  {
+    "id": 3,
+    "chequeNo": 200017,
+    "bankAccountId": 2,
+    "payee": "Emaar Properties — Office Rent",
+    "amount": 85000,
+    "amountInWords": "UAE Dirhams Eighty Five Thousand Only",
+    "chequeDate": "2026-05-12",
+    "narration": "May 2026 office rent",
+    "status": "printed",
+    "createdBy": 1,
+    "createdAt": "2026-05-12T09:05:11",
+    "printedBy": 1,
+    "printedAt": "2026-05-12T09:06:00"
+  },
+  {
+    "id": 4,
+    "chequeNo": 500200,
+    "bankAccountId": 3,
+    "payee": "Federal Tax Authority",
+    "amount": 12450,
+    "amountInWords": "UAE Dirhams Twelve Thousand Four Hundred Fifty Only",
+    "chequeDate": "2026-05-13",
+    "narration": "VAT payment May 2026",
+    "status": "cancelled",
+    "createdBy": 2,
+    "createdAt": "2026-05-13T14:22:01",
+    "printedBy": null,
+    "printedAt": null,
+    "cancelledReason": "Wrong amount entered"
+  }
+]
