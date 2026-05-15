@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
+import { useState } from "react";
 import { can } from "@/lib/permissions";
 import type { Role } from "@/lib/types";
 
@@ -86,62 +87,103 @@ const NAV_ITEMS: Array<{
 
 export default function Sidebar({ userName, userRole }: { userName: string; userRole: Role }) {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
   return (
-    <aside className="w-64 bg-indigo-950 text-white flex-shrink-0 flex flex-col">
-      <div className="p-5 border-b border-indigo-900">
-        <div className="flex items-center gap-2">
-          <div className="bg-amber-400 w-8 h-8 rounded flex items-center justify-center">
-            <svg className="w-5 h-5 text-indigo-950" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm0 2h12v2H4V6zm0 4h6v6H4v-6z" />
-            </svg>
-          </div>
-          <div>
-            <div className="font-serif font-bold leading-tight">Cheque Tool</div>
-            <div className="text-xs text-slate-400">v1.0 demo</div>
-          </div>
-        </div>
-      </div>
+    <>
+      {/* Mobile hamburger button */}
+      <button
+        className="md:hidden fixed top-3 left-3 z-50 bg-indigo-950 text-white p-2 rounded-lg shadow-lg"
+        onClick={() => setOpen(true)}
+        aria-label="Open menu"
+      >
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
 
-      <nav className="flex-1 p-3 space-y-1">
-        {NAV_ITEMS.filter((item) => can(userRole, item.perm)).map((item) => {
-          const active =
-            pathname === item.href ||
-            (item.href !== "/dashboard" && pathname.startsWith(item.href));
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${
-                active
-                  ? "bg-white text-indigo-950 font-medium"
-                  : "text-slate-300 hover:bg-indigo-900"
-              }`}
-            >
-              <span className={active ? "text-amber-500" : ""}>{item.icon}</span>
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
+      {/* Mobile backdrop */}
+      {open && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          onClick={() => setOpen(false)}
+        />
+      )}
 
-      <div className="p-4 border-t border-indigo-900">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 rounded-full bg-amber-400 text-indigo-950 font-bold flex items-center justify-center">
-            {userName[0]?.toUpperCase()}
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-sm font-medium truncate">{userName}</div>
-            <div className="text-xs text-slate-400 capitalize">{userRole}</div>
-          </div>
-        </div>
+      <aside
+        className={`
+          fixed inset-y-0 left-0 z-50 w-64 bg-indigo-950 text-white flex-shrink-0 flex flex-col
+          transition-transform duration-200
+          md:static md:translate-x-0 md:z-auto
+          ${open ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
+        `}
+      >
+        {/* Mobile close button */}
         <button
-          onClick={() => signOut({ callbackUrl: "/login" })}
-          className="w-full text-xs text-slate-300 hover:text-white border border-indigo-800 hover:border-indigo-700 py-1.5 rounded"
+          className="md:hidden absolute top-3 right-3 text-slate-400 hover:text-white"
+          onClick={() => setOpen(false)}
+          aria-label="Close menu"
         >
-          Sign out
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
-      </div>
-    </aside>
+
+        <div className="p-5 border-b border-indigo-900">
+          <div className="flex items-center gap-2">
+            <div className="bg-amber-400 w-8 h-8 rounded flex items-center justify-center">
+              <svg className="w-5 h-5 text-indigo-950" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm0 2h12v2H4V6zm0 4h6v6H4v-6z" />
+              </svg>
+            </div>
+            <div>
+              <div className="font-serif font-bold leading-tight">Cheque Tool</div>
+              <div className="text-xs text-slate-400">v1.0 demo</div>
+            </div>
+          </div>
+        </div>
+
+        <nav className="flex-1 p-3 space-y-1">
+          {NAV_ITEMS.filter((item) => can(userRole, item.perm)).map((item) => {
+            const active =
+              pathname === item.href ||
+              (item.href !== "/dashboard" && pathname.startsWith(item.href));
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${
+                  active
+                    ? "bg-white text-indigo-950 font-medium"
+                    : "text-slate-300 hover:bg-indigo-900"
+                }`}
+              >
+                <span className={active ? "text-amber-500" : ""}>{item.icon}</span>
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="p-4 border-t border-indigo-900">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-9 h-9 rounded-full bg-amber-400 text-indigo-950 font-bold flex items-center justify-center">
+              {userName[0]?.toUpperCase()}
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="text-sm font-medium truncate">{userName}</div>
+              <div className="text-xs text-slate-400 capitalize">{userRole}</div>
+            </div>
+          </div>
+          <button
+            onClick={() => signOut({ callbackUrl: "/login" })}
+            className="w-full text-xs text-slate-300 hover:text-white border border-indigo-800 hover:border-indigo-700 py-1.5 rounded"
+          >
+            Sign out
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }

@@ -97,17 +97,17 @@ export default function ChequeHistoryClient({ cheques, banks, users, currentRole
         </button>
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 p-4 mb-4 flex flex-wrap gap-3">
+      <div className="bg-white rounded-xl border border-slate-200 p-4 mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <input
           placeholder="Search by payee or cheque no..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="flex-1 min-w-[200px] border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm"
+          className="w-full sm:flex-1 sm:min-w-[200px] border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm"
         />
         <select
           value={bankFilter}
           onChange={(e) => setBankFilter(e.target.value)}
-          className="border border-slate-300 rounded-lg px-3 py-2 text-sm"
+          className="w-full sm:w-auto border border-slate-300 rounded-lg px-3 py-2 text-sm"
         >
           <option value="all">All Banks</option>
           {banks.map((b) => (
@@ -117,7 +117,7 @@ export default function ChequeHistoryClient({ cheques, banks, users, currentRole
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="border border-slate-300 rounded-lg px-3 py-2 text-sm"
+          className="w-full sm:w-auto border border-slate-300 rounded-lg px-3 py-2 text-sm"
         >
           <option value="all">All Status</option>
           <option value="draft">Draft</option>
@@ -127,6 +127,7 @@ export default function ChequeHistoryClient({ cheques, banks, users, currentRole
       </div>
 
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-xs font-semibold text-slate-600 uppercase tracking-wider">
             <tr>
@@ -194,6 +195,7 @@ export default function ChequeHistoryClient({ cheques, banks, users, currentRole
             )}
           </tbody>
         </table>
+        </div>
         <div className="px-4 py-3 bg-slate-50 text-xs text-slate-500 border-t border-slate-200">
           Showing {filtered.length} of {cheques.length} cheques
         </div>

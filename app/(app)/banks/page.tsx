@@ -1,6 +1,6 @@
-import { banksStore } from "@/lib/store";
-import { requireSession } from "@/lib/session";
 import { can } from "@/lib/permissions";
+import { requireSession } from "@/lib/session";
+import { banksStore } from "@/lib/store";
 import { redirect } from "next/navigation";
 
 export default async function BanksPage() {
@@ -16,7 +16,7 @@ export default async function BanksPage() {
         <p className="text-slate-500 mt-1">Company bank accounts and cheque number sequences</p>
       </header>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {banks.map((b) => (
           <div key={b.id} className="bg-white rounded-xl border border-slate-200 p-5">
             <div className="flex items-start justify-between mb-3">

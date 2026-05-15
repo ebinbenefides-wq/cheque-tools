@@ -45,15 +45,15 @@ export default async function DashboardPage() {
         <p className="text-slate-500 mt-1">Welcome back, {session.user.name?.split(" ")[0]}</p>
       </header>
 
-      <div className="grid grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 gap-4 mb-8 lg:grid-cols-4">
         <StatCard label="Today" value={todayCheques.length} sub="cheques created" />
         <StatCard label="This Month" value={monthCheques.length} sub="cheques created" />
         <StatCard label="Month Value" value={formatAED(monthTotal)} sub="total issued" />
         <StatCard label="Cancelled" value={cancelledCount} sub="all time" />
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
-        <div className="col-span-2 bg-white rounded-xl border border-slate-200 p-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-serif text-lg font-bold text-slate-900">Recent Activity</h2>
             <Link href="/cheques" className="text-sm text-indigo-600 hover:underline">

@@ -85,7 +85,7 @@ export default function NewChequeForm({ banks, templates }: Props) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Form */}
         <div className="bg-white rounded-xl border border-slate-200 p-6">
           <h2 className="font-serif text-lg font-bold text-slate-900 mb-4">Cheque Details</h2>
@@ -117,7 +117,7 @@ export default function NewChequeForm({ banks, templates }: Props) {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Amount (AED) *</label>
                 <input
@@ -211,7 +211,7 @@ export default function NewChequeForm({ banks, templates }: Props) {
           }}
         >
           <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-slate-200 flex items-center justify-between">
+            <div className="p-4 sm:p-6 border-b border-slate-200 flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-xl font-serif font-bold text-slate-900">Confirm & Print</h2>
                 <p className="text-sm text-slate-500 mt-0.5">
@@ -226,7 +226,7 @@ export default function NewChequeForm({ banks, templates }: Props) {
               </button>
             </div>
 
-            <div className="p-6 bg-slate-50 flex justify-center">
+            <div className="p-4 sm:p-6 bg-slate-50 flex justify-center overflow-x-auto">
               <ChequePreview
                 data={{
                   bank,
@@ -238,7 +238,7 @@ export default function NewChequeForm({ banks, templates }: Props) {
               />
             </div>
 
-            <div className="p-6 grid grid-cols-4 gap-4 text-sm border-b border-slate-200">
+            <div className="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm border-b border-slate-200">
               <div>
                 <span className="text-slate-500">Cheque No.</span>
                 <div className="font-mono font-bold">{previewCheque.chequeNo}</div>
@@ -257,16 +257,16 @@ export default function NewChequeForm({ banks, templates }: Props) {
               </div>
             </div>
 
-            <div className="p-6 flex gap-3 justify-end">
+            <div className="p-4 sm:p-6 flex flex-col-reverse sm:flex-row gap-3 sm:justify-end">
               <button
                 onClick={handleEdit}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50"
+                className="w-full sm:w-auto px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50"
               >
                 Cancel
               </button>
               <button
                 onClick={handlePrint}
-                className="px-6 py-2 bg-indigo-950 hover:bg-indigo-900 text-white font-medium rounded-lg"
+                className="w-full sm:w-auto px-6 py-2 bg-indigo-950 hover:bg-indigo-900 text-white font-medium rounded-lg"
               >
                 🖨 Print & Save
               </button>

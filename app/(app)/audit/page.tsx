@@ -20,6 +20,7 @@ export default async function AuditPage() {
       </header>
 
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-xs font-semibold text-slate-600 uppercase tracking-wider">
             <tr>
@@ -49,6 +50,7 @@ export default async function AuditPage() {
             })}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

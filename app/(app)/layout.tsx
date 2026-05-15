@@ -10,8 +10,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         userName={session.user.name || "User"}
         userRole={session.user.role}
       />
-      <main className="flex-1 overflow-y-auto">
-        <div className="p-8">{children}</div>
+      <main className="flex-1 overflow-y-auto min-w-0">
+        <div className="p-4 pt-14 md:p-8 md:pt-8">{children}</div>
       </main>
     </div>
   );
